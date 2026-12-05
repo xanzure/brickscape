@@ -10,6 +10,8 @@
   matrix entry, so later operations could be placed on top of earlier terrain's overhangs.
 - Prompts work when a client sends no arguments at all (Glama's inspector currently does):
   they ask the user for the missing description, photo or file instead of erroring.
+- The collision cache is stored as plain numpy arrays instead of pickle files, so loading it
+  can never run code. Old caches are ignored and rebuilt on first use.
 
 ## 0.1.3 (2026-11-27)
 

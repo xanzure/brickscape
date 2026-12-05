@@ -9,7 +9,7 @@ parts collide when some pair of their boxes interpenetrates deeper than PEN.
 Studs are part of the solid: a stud inside an anti-stud lands in empty space, a stud pushed
 into solid plastic is a collision.
 """
-import functools, os, pickle
+import functools, os
 import numpy as np
 from brickscape.config import DATA
 from brickscape.core.brick import _find
@@ -69,9 +69,9 @@ def solid(part):
         i = info(part)
         return np.array([[*i["lo"], *i["hi"]]])
     os.makedirs(_DISK, exist_ok=True)
-    cache = os.path.join(_DISK, part + ".pkl")
+    cache = os.path.join(_DISK, part + ".npy")
     if os.path.exists(cache):
-        return pickle.load(open(cache, "rb"))
+        return np.load(cache, allow_pickle=False)
     T = _tris(part + ".dat")
     if not T:
         return np.zeros((0, 6))
@@ -108,7 +108,7 @@ def solid(part):
                 if r:
                     cols[(round(x, 3), round(z, 3))] = r
     boxes = _merge(cols)
-    pickle.dump(boxes, open(cache, "wb"))
+    np.save(cache, boxes, allow_pickle=False)
     return boxes
 
 
