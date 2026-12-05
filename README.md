@@ -13,12 +13,21 @@
 design LEGO builds that can actually be built.
 
 Ask a language model for a LEGO model and you usually get a file with parts floating in the
-air, bricks pushed through each other, and part numbers that don't exist. BrickScape gives the
-model a better way to work: it describes *what* it wants in a short JSON plan (a terraced
-hill here, a cobbled path there, an oak by the stream), and BrickScape places every part on
-real studs, checks the result against the parts' real shapes and connection points, repairs
-what it can, and hands back a BrickLink Studio file, renders, a part list and step-by-step
-instructions.
+air, bricks pushed through each other, and part numbers that don't exist. Models are good at
+*intent* and bad at *hard constraints*, so BrickScape splits the work:
+
+- **The model says what it wants** in a short JSON plan: a terraced hill here, a cobbled path
+  there, an oak by the stream.
+- **BrickScape owns the facts and the rules.** It knows ~65,000 real parts and ~115,000
+  part/colour combinations, plus the parts' real shapes and connection points. It places
+  every part on real studs, repairs what it can, and only calls a build valid when it passes
+  a strict physical check.
+- **It works headless.** No app of its own: the same engine runs behind any MCP client, the
+  command line or Python. It hands back a BrickLink Studio file, renders, a part list and
+  step-by-step instructions.
+
+Want the reasoning behind it? [CASE_STUDY.md](https://github.com/xanzure/brickscape/blob/main/CASE_STUDY.md)
+covers the design decisions, trade-offs, what went wrong and how it was measured.
 
 ![A LEGO waterfall diorama: grey rock cliffs, a cascade of transparent blue pools falling between them, ferns, palms and flowers on top](https://raw.githubusercontent.com/xanzure/brickscape/main/docs/img/showcase.png)
 *A waterfall diorama recreated from a reference photo ([credit](#credits)) with BrickScape's rock, water and plant generators, then repaired and checked: 4,672 parts, every one held by a real connection, no two parts intersecting, every colour one LEGO makes ([model](https://github.com/xanzure/brickscape/blob/main/docs/cover/waterfall.ldr)).*
@@ -41,6 +50,7 @@ instructions.
 - [Development](#development)
 - [Limitations](#limitations)
 - [Credits](#credits)
+- [Case study: design decisions and trade-offs](https://github.com/xanzure/brickscape/blob/main/CASE_STUDY.md)
 
 ## How it works
 
