@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.4 (2026-12-05)
 
 - New `waterfall` operation: a column of transparent blue bricks against a cliff face, with
   foam where it lands.

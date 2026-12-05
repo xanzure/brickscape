@@ -1,6 +1,6 @@
 name: release
 
-# Publishes to PyPI when a GitHub release is published, using PyPI trusted publishing
+# Publishes to PyPI and the MCP registry when a GitHub release is published, using PyPI trusted publishing
 # (no API token: PyPI trusts this workflow). One-time setup on pypi.org: add a pending
 # publisher for project "brickscape", owner "xanzure", repo "brickscape", workflow
 # "release.yml", environment "pypi".
@@ -41,3 +41,26 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  mcp-registry:
+    # Publishes server.json to the official MCP registry once the PyPI upload is live.
+    # Logs in with this workflow's GitHub identity, so no token is needed.
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the release on PyPI
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          for i in $(seq 30); do
+            curl -sf "https://pypi.org/pypi/brickscape/$v/json" > /dev/null && exit 0
+            sleep 10
+          done
+          echo "brickscape $v not on PyPI after 5 minutes"; exit 1
+      - name: Install mcp-publisher
+        run: curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
